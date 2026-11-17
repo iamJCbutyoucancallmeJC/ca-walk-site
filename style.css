@@ -808,3 +808,77 @@ main.home .intro p:last-child { margin-bottom: 0; }
 .chorus .chorus-q { margin: 1.8rem 0 0.4rem; font-size: 0.95rem; color: #6b6560; font-style: normal; }
 .chorus blockquote { margin: 0 0 0 1.2rem; padding-left: 1rem; border-left: 2px solid var(--accent); }
 .chorus blockquote cite { display: block; margin-top: 0.5rem; font-style: normal; font-size: 0.9rem; color: var(--accent-deep); letter-spacing: 0.02em; }
+
+/* ===========================================
+   THE TIN HOUSE BUTTON (2026-11-16, JC's pick: roof only)
+   Every button is the Tin House at the top of Tan Bark, seen straight on.
+   The wall is the button: rust sheet with seams, white lettering like the
+   graffiti. The lapped sheet-metal roof sits on top and overhangs. The lamp
+   under the eave lights on hover and on keyboard focus.
+=========================================== */
+:root { --rust-light: #c25a28; }
+.nav-links a.cta,
+.nav-cta span,
+.band-motion .route-link a,
+.door .cta-button-text {
+    --roof: 15px;
+    --over: 7px;
+    position: relative;
+    border-radius: 0;
+    background:
+        linear-gradient(90deg, transparent calc(100% - 1px), rgba(0, 0, 0, 0.16) 0) 0 0 / 33.34% 100%,
+        var(--accent);
+}
+.band-motion .route-link a,
+.door .cta-button-text { margin-top: calc(0.5rem + var(--roof)); }
+.nav-links a.cta, .nav-cta span { --roof: 8px; --over: 4px; }
+
+.nav-links a.cta::before,
+.nav-cta span::before,
+.band-motion .route-link a::before,
+.door .cta-button-text::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--over));
+    right: calc(-1 * var(--over));
+    bottom: 100%;
+    height: var(--roof);
+    background: repeating-linear-gradient(180deg,
+        var(--rust-light) 0, var(--accent) 1.5px,
+        var(--accent) calc(var(--roof) / 4 - 1px),
+        var(--accent-deep) calc(var(--roof) / 4 - 1px),
+        var(--accent-deep) calc(var(--roof) / 4));
+    clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 100%, 0 100%);
+}
+.nav-links a.cta::before, .nav-cta span::before {
+    clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 100%, 0 100%);
+}
+
+.nav-links a.cta::after,
+.nav-cta span::after,
+.band-motion .route-link a::after,
+.door .cta-button-text::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    right: 14px;
+    width: 5px;
+    height: 7px;
+    border-radius: 2px 2px 3px 3px;
+    background: rgba(255, 255, 255, 0.38);
+    transition: background 0.15s, box-shadow 0.15s;
+}
+.nav-links a.cta::after, .nav-cta span::after { top: 2px; right: 7px; width: 3px; height: 4px; }
+
+.nav-links a.cta:hover::after, .nav-links a.cta:focus-visible::after,
+.nav-cta:hover span::after, .nav-cta:focus-visible span::after,
+.band-motion .route-link a:hover::after, .band-motion .route-link a:focus-visible::after,
+.door .cta-button-text:hover::after, .door .cta-button-text:focus-visible::after {
+    background: var(--gold);
+    box-shadow: 0 0 10px 4px rgba(217, 164, 65, 0.75), 0 6px 22px 8px rgba(217, 164, 65, 0.28);
+}
+/* The lamp is the hover now; the wall keeps its color. */
+.nav-links a.cta:hover,
+.band-motion .route-link a:hover,
+.door .cta-button-text:hover { background-color: var(--accent); }
+.nav-links a.cta.active, .nav-cta.active span { background-color: var(--accent-deep); }
