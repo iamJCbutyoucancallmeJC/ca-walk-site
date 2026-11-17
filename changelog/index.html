@@ -223,15 +223,22 @@
             <li><a href="/2027/">2027</a></li>
             <li><a href="/2027/" class="cta">Walk With Us</a></li>
         </ul>
-        <div class="mobile-menu" onclick="toggleMenu()">
+        <a href="/2027/" class="nav-cta"><span>Walk With Us</span></a>
+        <button type="button" class="mobile-menu" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">
             <span></span><span></span><span></span>
-        </div>
+        </button>
     </div>
 </nav>
 <main class="log cawalk-log">
 <div class="log-masthead"><span class="site"><a href="/">The California Walk</a></span><span class="date">changelog</span></div>
 <p class="log-intro">How this site got the way it is, newest first. The entry says what changed; beside a few, a note says why, in the maker’s hand. “Considered options” opens what else was on the table.</p>
 <ol class="log-list">
+<li class="log-entry" id="2026-11-16-redwood-and-buttons-a-thumb-can-hit"><div class="log-main">
+<div class="log-date">2026-11-16</div>
+<h2 class="log-title">Redwood, and buttons a thumb can hit</h2>
+<p class="log-summary">The statement band goes redwood with cream type, and the line above the wordmark is set in Newsreader, in sentence case, instead of spaced monospace capitals. On a phone the sign-up sits in the bar as a button, the route link is a button too, and the menu, year links and footer link are all thumb-sized; the menu opens from the keyboard.</p>
+</div>
+</li>
 <li class="log-entry" id="2026-11-05-the-form-says-what-the-letters-do"><div class="log-main">
 <div class="log-date">2026-11-05</div>
 <h2 class="log-title">The form says what the letters do</h2>
@@ -278,7 +285,8 @@
 </footer>
 <script>
     function toggleMenu() {
-        document.getElementById('navLinks').classList.toggle('active');
+        var open = document.getElementById('navLinks').classList.toggle('active');
+        document.querySelector('.mobile-menu').setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 </script>
 </body>

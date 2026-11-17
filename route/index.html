@@ -37,9 +37,10 @@
                 <li><a href="/2027/">2027</a></li>
                 <li><a href="/2027/" class="cta">Walk With Us</a></li>
             </ul>
-            <div class="mobile-menu" onclick="toggleMenu()">
+            <a href="/2027/" class="nav-cta"><span>Walk With Us</span></a>
+            <button type="button" class="mobile-menu" aria-label="Menu" aria-expanded="false" aria-controls="navLinks" onclick="toggleMenu()">
                 <span></span><span></span><span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -132,11 +133,13 @@
 
     <script>
         function toggleMenu() {
-            document.getElementById('navLinks').classList.toggle('active');
+            var open = document.getElementById('navLinks').classList.toggle('active');
+            document.querySelector('.mobile-menu').setAttribute('aria-expanded', open ? 'true' : 'false');
         }
         document.querySelectorAll('.nav-links a').forEach(link => {
             link.addEventListener('click', () => {
                 document.getElementById('navLinks').classList.remove('active');
+                document.querySelector('.mobile-menu').setAttribute('aria-expanded', 'false');
             });
         });
     </script>
