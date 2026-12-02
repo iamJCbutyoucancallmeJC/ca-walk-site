@@ -790,6 +790,10 @@ main.home .intro p:last-child { margin-bottom: 0; }
     main.home .measure { padding: 0 1.5rem; }
     main.home .band { padding: 3.2rem 0; }
     .statement { padding: 4.5rem 0 4rem; }
+    /* Design critic F53, 12/02: one sentence to a line (JC, 11/04) held on desktop, but at 390px
+       "A walk down the coast." needs 344px and had 326, so it broke after "down". Narrower sides
+       and a size that follows the screen keep the longest sentence whole down to 360px. */
+    .statement .lines { padding: 0 1.25rem; font-size: min(2.1rem, calc((100vw - 2.5rem) / 10.6)); }
     .band-motion { height: 70vh; }
     .hero { height: 88vh; }
 }
